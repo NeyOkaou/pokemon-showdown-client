@@ -834,7 +834,7 @@ export const Dex = new class implements ModdedDex {
 		let gen = dex.gen;
 		let id = toID(pokemon.species || pokemon);
 		let species = Dex.species.get(id);
-		let spriteid: string;s
+		let spriteid: string;
 		if (typeof pokemon === 'string') {
 			spriteid = species.spriteid || id;
 		} else {
