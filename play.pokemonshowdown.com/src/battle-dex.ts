@@ -827,14 +827,14 @@ export const Dex = new class implements ModdedDex {
 		let left = (num % 12) * 40;
 		let fainted = ((pokemon as Pokemon | ServerPokemon)?.fainted ?
 			`;opacity:.3;filter:grayscale(100%) brightness(.5)` : ``);
-		return `background:transparent url(https://raw.githubusercontent.com/NeyOkaou/pokemon-sprites/1e0cbd81d5bb47b827c30db59a40efecb4f54476/sprites/pokemonicons-sheet.png) no-repeat scroll -${left}px -${top}px${fainted}`;
+		return `background:transparent url(https://raw.githubusercontent.com/NeyOkaou/pokemon-sprites/main/sprites/pokemonicons-sheet.png) no-repeat scroll -${left}px -${top}px${fainted}`;
 	}
 
 	getTeambuilderSpriteData(pokemon: any, dex: ModdedDex = Dex): TeambuilderSpriteData {
 		let gen = dex.gen;
 		let id = toID(pokemon.species || pokemon);
 		let species = Dex.species.get(id);
-		let spriteid: string;
+		let spriteid: string;s
 		if (typeof pokemon === 'string') {
 			spriteid = species.spriteid || id;
 		} else {

@@ -14,6 +14,7 @@
  * @license MIT
  */
 
+import { BattleOtherAnims } from "./battle-animations";
 import { Dex, toID } from "./battle-dex";
 
 /**
@@ -721,6 +722,17 @@ export const BattlePokemonIconIndexes: { [id: string]: number } = {
 	grounder: 1512 + 170,
 	wufur: 1512 + 171,
 	fluffury: 1512 + 172,
+	sheruran: 1512 + 173,
+	sherucroc: 1512 + 174,
+	photoxico: 1512 + 175,
+	bermudine: 1512 + 176,
+	boh: 1512 + 177,
+	euark: 1512 + 178,
+	ohhaerk: 1512 + 179,
+	rhumaggro: 1512 + 180,
+	metalopod: 1512 + 181,
+	makandido: 1512 + 182,
+	synapti: 1512 + 183,
 };
 
 export const BattlePokemonIconIndexesLeft: { [id: string]: number } = {
