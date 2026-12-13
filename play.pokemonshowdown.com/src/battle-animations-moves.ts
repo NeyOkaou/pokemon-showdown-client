@@ -13743,7 +13743,7 @@ export const BattleMoveAnims: AnimTable = {
 
 	brainfreeze: {
 		anim(scene, [attacker, defender]) {
-			scene.backgroundEffect(`url('https://${Config.routes.client}/fx/megamind.png')`, 950, 0.6);
+			scene.backgroundEffect(`url('https://raw.githubusercontent.com/NeyOkaou/pokemon-sprites/main/fx/megamind.png')`, 950, 0.6);
 			scene.showEffect('icicle', {
 				x: defender.x - 100,
 				y: defender.y,
