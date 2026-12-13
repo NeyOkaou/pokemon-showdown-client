@@ -13743,50 +13743,130 @@ export const BattleMoveAnims: AnimTable = {
 
 	brainfreeze: {
 		anim(scene, [attacker, defender]) {
-			scene.showEffect('iceball', {
+			scene.backgroundEffect(`url('https://${Config.routes.client}/fx/megamind.png')`, 950, 0.6);
+			scene.showEffect('icicle', {
+				x: defender.x - 100,
+				y: defender.y,
+				z: defender.z,
+				scale: 0.5,
+				opacity: 0.2,
+			}, {
+				x: defender.x,
+				y: defender.y,
+				scale: 1,
+				opacity: 1,
+				time: 250,
+			}, 'decel', 'fade');
+			scene.showEffect('icicle', {
+				x: defender.x + 70,
+				y: defender.y - 70,
+				z: defender.z,
+				scale: 0.5,
+				opacity: 0.2,
+				time: 100,
+			}, {
+				x: defender.x,
+				y: defender.y,
+				scale: 1,
+				opacity: 1,
+				time: 350,
+			}, 'decel', 'fade');
+			scene.showEffect('icicle', {
+				x: defender.x,
+				y: defender.y + 100,
+				z: defender.z,
+				scale: 0.5,
+				opacity: 0.2,
+				time: 200,
+			}, {
+				x: defender.x,
+				y: defender.y,
+				scale: 1,
+				opacity: 1,
+				time: 450,
+			}, 'decel', 'fade');
+
+			scene.showEffect('icicle', {
 				x: defender.x,
 				y: defender.y,
 				z: defender.z,
-				scale: 0,
-				opacity: 0.5,
+				scale: 1,
+				opacity: 1,
 				time: 450,
 			}, {
-				scale: 2,
+				x: defender.x,
+				y: defender.y - 100,
+				scale: 0.9,
 				opacity: 0,
-				time: 700,
-			}, 'linear');
+				time: 950,
+			}, 'linear', 'fade');
 			scene.showEffect('icicle', {
 				x: defender.x,
 				y: defender.y,
 				z: defender.z,
-				scale: 0,
+				scale: 1,
 				opacity: 1,
-				time: 400,
+				time: 450,
 			}, {
-				x: defender.leftof(-20),
-				y: defender.y,
-				z: defender.behind(20),
-				scale: 3,
+				x: defender.x - 60,
+				y: defender.y + 80,
+				scale: 0.9,
 				opacity: 0,
-				time: 700,
-			}, 'linear');
+				time: 950,
+			}, 'linear', 'fade');
 			scene.showEffect('icicle', {
 				x: defender.x,
 				y: defender.y,
 				z: defender.z,
-				scale: 0,
+				scale: 1,
 				opacity: 1,
-				time: 500,
+				time: 450,
 			}, {
-				x: defender.leftof(-20),
-				y: defender.y,
-				z: defender.behind(20),
-				scale: 3,
+				x: defender.x + 60,
+				y: defender.y + 80,
+				scale: 0.9,
 				opacity: 0,
-				time: 800,
-			}, 'linear');
-			BattleOtherAnims.contactattack.anim(scene, [attacker, defender]);
+				time: 950,
+			}, 'linear', 'fade');
+			scene.showEffect('icicle', {
+				x: defender.x,
+				y: defender.y,
+				z: defender.z,
+				scale: 1,
+				opacity: 1,
+				time: 450,
+			}, {
+				x: defender.x - 90,
+				y: defender.y - 40,
+				scale: 0.9,
+				opacity: 0,
+				time: 950,
+			}, 'linear', 'fade');
+			scene.showEffect('icicle', {
+				x: defender.x,
+				y: defender.y,
+				z: defender.z,
+				scale: 1,
+				opacity: 1,
+				time: 450,
+			}, {
+				x: defender.x + 90,
+				y: defender.y - 40,
+				scale: 0.9,
+				opacity: 0,
+				time: 950,
+			}, 'linear', 'fade');
+
+			defender.delay(450);
+			defender.anim({
+				z: defender.behind(10),
+				time: 200,
+			}, 'swing');
+			defender.anim({
+				time: 300,
+			}, 'swing');
 		},
+		
 	},
 	fakeout: {
 		anim(scene, [attacker, defender]) {
