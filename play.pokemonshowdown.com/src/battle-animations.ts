@@ -2931,6 +2931,10 @@ const BattleEffects: { [k: string]: SpriteData } = {
 		url: 'wisp.png',
 		w: 100, h: 100,
 	},
+	stop: {
+		url: 'https://raw.githubusercontent.com/NeyOkaou/pokemon-sprites/main/fx/signstop.png',
+		w: 100, h: 100,
+	},
 	poisonwisp: {
 		url: 'poisonwisp.png',
 		w: 100, h: 100,
