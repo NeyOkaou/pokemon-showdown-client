@@ -2932,7 +2932,7 @@ const BattleEffects: { [k: string]: SpriteData } = {
 		w: 100, h: 100,
 	},
 	stop: {
-		url: 'https://raw.githubusercontent.com/NeyOkaou/pokemon-sprites/main/fx/signstop.png',
+		url: 'signstop.png',
 		w: 100, h: 100,
 	},
 	poisonwisp: {
@@ -3192,9 +3192,11 @@ const BattleEffects: { [k: string]: SpriteData } = {
 	if (!window.Dex || !Dex.resourcePrefix) return;
 	for (const id in BattleEffects) {
 		if (!BattleEffects[id].url) continue;
+		if ( (BattleEffects[id].url).startsWith("http")) continue;
 		BattleEffects[id].url = Dex.fxPrefix + BattleEffects[id].url;
 	}
 })();
+
 const BattleBackdropsThree = [
 	'bg-gen3.png',
 	'bg-gen3-cave.png',
