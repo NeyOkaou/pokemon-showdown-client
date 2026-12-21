@@ -7335,7 +7335,7 @@ export const BattleMoveAnims: AnimTable = {
 	},
 	directionko: {
 		anim(scene, [attacker, defender]) {
-			scene.showEffect('shadowball', {
+			scene.showEffect('stop', {
 				x: defender.x,
 				y: defender.y,
 				z: defender.z,
@@ -7347,7 +7347,7 @@ export const BattleMoveAnims: AnimTable = {
 				opacity: 0,
 				time: 700,
 			}, 'linear');
-			scene.showEffect('stop', {
+			scene.showEffect('wisp', {
 				x: defender.x,
 				y: defender.y - 30,
 				z: defender.z,
@@ -7359,7 +7359,7 @@ export const BattleMoveAnims: AnimTable = {
 				opacity: 0.3,
 				time: 800,
 			}, 'linear', 'fade');
-			scene.showEffect('stop', {
+			scene.showEffect('wisp', {
 				x: defender.x,
 				y: defender.y - 30,
 				z: defender.z,
