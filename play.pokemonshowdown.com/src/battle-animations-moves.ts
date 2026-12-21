@@ -24061,63 +24061,52 @@ export const BattleMoveAnims: AnimTable = {
 			}, 'decel', 'explode');
 		},
 	},
-	mermaidsong: {
+		mermaidsong: {
 		anim(scene, [attacker, defender]) {
-			scene.showEffect('heart', {
+			// Fond marin
+			scene.backgroundEffect('linear-gradient(#0a2a5e 20%, #2a9fd0)', 800, 0.6);
+
+			// Boule blanche
+			scene.showEffect('wisp', {
 				x: attacker.x,
 				y: attacker.y,
 				z: attacker.z,
 				scale: 0.5,
-				opacity: 0.7,
+				opacity: 1,
 			}, {
 				x: defender.x,
 				y: defender.y,
 				z: defender.behind(0),
-				opacity: 0.6,
-				time: 400,
-			}, 'decel', 'explode');
-			scene.showEffect('heart', {
-				x: attacker.x,
-				y: attacker.y,
-				z: attacker.z,
-				scale: 0.5,
-				opacity: 0.7,
-				time: 100,
-			}, {
-				x: defender.x + 20,
-				y: defender.y - 10,
-				z: defender.behind(0),
-				opacity: 0.6,
+				scale: 0.9,
+				opacity: 0.9,
 				time: 500,
 			}, 'decel', 'explode');
-			scene.showEffect('heart', {
+			scene.showEffect('wisp', {
 				x: attacker.x,
 				y: attacker.y,
 				z: attacker.z,
-				scale: 0.5,
-				opacity: 0.7,
-				time: 200,
-			}, {
-				x: defender.x - 20,
-				y: defender.y + 10,
-				z: defender.behind(0),
+				scale: 0.25,
 				opacity: 0.6,
-				time: 600,
-			}, 'decel', 'explode');
-			scene.showEffect('heart', {
-				x: attacker.x,
-				y: attacker.y,
-				z: attacker.z,
-				scale: 0.5,
-				opacity: 0.7,
-				time: 300,
+				time: 80,
 			}, {
 				x: defender.x,
-				y: defender.y - 5,
+				y: defender.y,
 				z: defender.behind(0),
-				opacity: 0.6,
-				time: 700,
-			}, 'decel', 'explode');
+				scale: 0.4,
+				opacity: 0.3,
+				time: 580,
+			}, 'decel', 'fade');
+
+			// Flash à l'impact puis fond mermaid
+			scene.backgroundEffect('#ffffff', 150, 0.4, 500);
+			scene.backgroundEffect(`url('https://raw.githubusercontent.com/NeyOkaou/pokemon-sprites/main/fx/mermaid.png')`, 1500, 1, 500);
+
+			// Réaction du défenseur
+			defender.delay(500);
+			defender.anim({ x: defender.x - 10, time: 100 });
+			defender.anim({ x: defender.x + 10, time: 100 });
+			defender.anim({ x: defender.x - 10, time: 100 });
+			defender.anim({ x: defender.x, time: 100 });
 		},
 	},
 	bubblebeam: {
