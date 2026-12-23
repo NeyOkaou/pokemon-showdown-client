@@ -725,7 +725,7 @@ export const BattlePokemonIconIndexes: { [id: string]: number } = {
 	fluffury: 1512 + 172,
 	sheruran: 1512 + 173,
 	sherucroc: 1512 + 174,
-	photoxico: 1512 + 175,
+	phlotoxico: 1512 + 175,
 	bermudine: 1512 + 176,
 	boh: 1512 + 177,
 	euark: 1512 + 178,
